@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T23:32:25.239691+00:00",
+  "generatedAt": "2026-12-03T18:26:52.192840+00:00",
   "series": [
     {
       "id": "op",
       "title": "OP Reader",
       "description": "Archivio ordinato per volume, capitolo e pagina.",
       "cover": "https://static.lucahome.uk/op/vol-001/chapter-0001/page-001.webp",
-      "latestChapter": 1200,
-      "chaptersCount": 1181,
+      "latestChapter": 1201,
+      "chaptersCount": 1182,
       "volumes": [
         {
           "volume": 1,
@@ -819,7 +819,7 @@
           "volume": 117,
           "fromChapter": 1186,
           "toChapter": 1195,
-          "chaptersCount": 10,
+          "chaptersCount": 11,
           "manifest": "/content/volumes/117.json"
         }
       ],
@@ -146285,6 +146285,143 @@
           ],
           "sourceVolume": 117,
           "sourceChapter": 1200
+        },
+        {
+          "id": "chapter-1201",
+          "number": 1201,
+          "volume": 117,
+          "title": "Volume 117 · Capitolo 1201",
+          "publishedAt": "2026-12-03",
+          "pages": [
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-001.jpg",
+              "key": "op/vol-117/chapter-1201/page-001.jpg",
+              "width": 1600,
+              "height": 2308,
+              "bytes": 915438
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-002.jpg",
+              "key": "op/vol-117/chapter-1201/page-002.jpg",
+              "width": 1440,
+              "height": 1013,
+              "bytes": 343390
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-003.jpg",
+              "key": "op/vol-117/chapter-1201/page-003.jpg",
+              "width": 1440,
+              "height": 1041,
+              "bytes": 512028
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-004.jpg",
+              "key": "op/vol-117/chapter-1201/page-004.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 616287
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-005.jpg",
+              "key": "op/vol-117/chapter-1201/page-005.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 608046
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-006.jpg",
+              "key": "op/vol-117/chapter-1201/page-006.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 635891
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-007.jpg",
+              "key": "op/vol-117/chapter-1201/page-007.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 616133
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-008.jpg",
+              "key": "op/vol-117/chapter-1201/page-008.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 658342
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-009.jpg",
+              "key": "op/vol-117/chapter-1201/page-009.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 621110
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-010.jpg",
+              "key": "op/vol-117/chapter-1201/page-010.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 600973
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-011.webp",
+              "key": "op/vol-117/chapter-1201/page-011.webp",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 510102
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-012.jpg",
+              "key": "op/vol-117/chapter-1201/page-012.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 591937
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-013.jpg",
+              "key": "op/vol-117/chapter-1201/page-013.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 660845
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-014.jpg",
+              "key": "op/vol-117/chapter-1201/page-014.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 677699
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-015.jpg",
+              "key": "op/vol-117/chapter-1201/page-015.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 613392
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-016.jpg",
+              "key": "op/vol-117/chapter-1201/page-016.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 597845
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-017.jpg",
+              "key": "op/vol-117/chapter-1201/page-017.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 695521
+            },
+            {
+              "src": "https://static.lucahome.uk/op/vol-117/chapter-1201/page-018.jpg",
+              "key": "op/vol-117/chapter-1201/page-018.jpg",
+              "width": 1600,
+              "height": 2335,
+              "bytes": 656642
+            }
+          ],
+          "sourceVolume": 117,
+          "sourceChapter": 1201
         }
       ]
     },

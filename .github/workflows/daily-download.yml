@@ -3,7 +3,7 @@ name: Scan New Chapter to R2 Hourly
 on:
   schedule:
     # Every hour: refresh the latest published scans, then look for a new chapter.
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       chapter:

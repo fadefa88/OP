@@ -47,6 +47,43 @@ jobs:
       - name: Build and verify both games
         run: python3 scripts/publish_cus_games.py .cus-source
 
+      - name: Check Career navigation and match reports in Chrome
+        working-directory: .cus-source
+        run: |
+          python3 -m http.server 8190 --bind 127.0.0.1 --directory ../public >/tmp/career-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch({channel:'chrome'});
+          try {
+            for (const [width,height] of [[390,844],[844,390],[1440,900]]) {
+              const page = await browser.newPage({viewport:{width,height}});
+              page.setDefaultTimeout(6000);
+              const errors = [];
+              page.on('pageerror', e => errors.push(e.message));
+              await page.goto('http://127.0.0.1:8190/career/');
+              for (const selector of ['[data-act=start]', '[data-mode=veloce]', '[data-act=to-p1]', '[data-act=random]', 'button[type=submit]', '[data-act=begin]']) {
+                await page.locator(selector).click();
+              }
+              await page.locator('.cc-choice').first().waitFor();
+              for (const name of ['player','table','album','diary']) {
+                await page.locator('[data-act="'+name+'"]').click();
+                await page.locator('dialog[open] [data-act=close]').click();
+              }
+              for (let i=0;i<60;i++) {
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Overflow at '+width);
+                if (await page.locator('.cc-result').count()) break;
+                await page.locator('.cc-choice,[data-act=esito-ok],[data-act=next]').first().click();
+              }
+              await page.locator('.cc-result .cc-board').waitFor();
+              assert.deepEqual(errors,[]);
+              console.log('Career OK',width,height);
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
       - name: Save game builds for subsequent manga deployments
         shell: bash
         run: |

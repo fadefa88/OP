@@ -14,7 +14,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: cloudflare-deploy-${{ github.ref }}
+  group: cus-games-publish-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

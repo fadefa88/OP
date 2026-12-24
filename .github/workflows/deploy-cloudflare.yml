@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - '.github/workflows/publish-cus-games.yml'
+      - 'scripts/publish_cus_games.py'
   workflow_dispatch:
 
 permissions:

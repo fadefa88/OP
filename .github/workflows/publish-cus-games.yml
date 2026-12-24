@@ -1,0 +1,78 @@
+name: Publish CUS games
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/publish-cus-games.yml'
+      - 'scripts/publish_cus_games.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: write
+
+concurrency:
+  group: cloudflare-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout manga website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout CUS games (source only)
+        uses: actions/checkout@v4
+        with:
+          repository: fadefa88/cus-trento-c5
+          ref: main
+          path: .cus-source
+          persist-credentials: false
+          sparse-checkout: |
+            career
+            gioco-src
+            img
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build and verify both games
+        run: python3 scripts/publish_cus_games.py .cus-source
+
+      - name: Save game builds for subsequent manga deployments
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- public/career public/game
+          if ! git diff --cached --quiet; then
+            source_sha="$(git -C .cus-source rev-parse --short HEAD)"
+            git commit -m "Publish CUS games from ${source_sha}"
+          fi
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+
+      - name: Install Worker dependencies
+        run: npm install
+
+      - name: Deploy manga Worker with both games
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="description" content="Gioco satirico del CUS Trento C5 su se stesso: si riparte dal consueto 0-3." />
+  <link rel="icon" href="./assets/cus/favicon.webp" type="image/webp" />
+  <title>CUS Trento – Si riparte dallo 0-3</title>
+<meta name="robots" content="noindex,nofollow"/>
+  <script type="module" crossorigin src="./assets/index-BVgaly2x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbRf6Hb9.css">
+</head>
+<body>
+  <div id="app">
+    <!-- schermata iniziale -->
+    <section id="s-titolo" class="screen attiva">
+      <div class="titolo-wrap">
+        <div class="slot-aquila" id="slot-titolo"></div>
+        <p class="eyebrow">CUS Trento C5 · Serie B 2026/27</p>
+        <h1 class="titolo">Si riparte<br /><span>dallo 0-3</span></h1>
+        <p class="sotto" id="sottotitolo"></p>
+        <button id="b-gioca" class="btn btn-rosso"><i class="fa-solid fa-play"></i> Gioca</button>
+        <div class="riga-btn">
+          <button id="b-achievement" class="btn light"><i class="fa-solid fa-trophy"></i> Achievement</button>
+          <button class="btn light b-muto" aria-pressed="false">Audio</button>
+        </div>
+        <div id="record" class="metrics record"></div>
+      </div>
+      <footer class="footer"></footer>
+    </section>
+
+    <!-- scelta del quintetto -->
+    <section id="s-quintetto" class="screen">
+      <header class="barra">
+        <span class="avatar mini"><img src="./assets/cus/logo-grande.webp" alt="" width="34" height="32" /></span>
+        <div>
+          <p class="news-meta">Scegli il quintetto</p>
+          <h2 id="q-stato">1 portiere + 4 di movimento</h2>
+        </div>
+      </header>
+      <div id="q-lista" class="q-lista"></div>
+      <div class="q-azioni">
+        <button id="b-conferma" class="btn btn-rosso" disabled>Conferma quintetto</button>
+      </div>
+    </section>
+
+    <!-- partita -->
+    <section id="s-partita" class="screen">
+      <div class="tabellone" id="tabellone">
+        <div class="tb-team tb-noi">
+          <img src="./assets/cus/logo-grande.webp" alt="CUS Trento" width="30" height="28" />
+          <span>CUS Trento</span>
+        </div>
+        <div class="tb-centro">
+          <div class="tb-score"><span id="sc-noi">0</span><i>–</i><span id="sc-loro">3</span></div>
+          <div class="tb-tempo" id="tempo">1:30</div>
+        </div>
+        <div class="tb-team tb-loro">
+          <span class="tb-avv-dot" id="avv-dot"></span>
+          <span id="avv-nome">Avversario</span>
+        </div>
+        <button class="b-muto mini" aria-label="Audio"></button>
+        <span class="tb-errore" id="tb-errore"></span>
+        <svg class="crepa" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+          <path class="c1" d="M300,0 L292,14 L301,22 L288,38 L296,46 L290,60 M292,14 L276,18 M288,38 L272,44" />
+          <path class="c2" d="M96,0 L104,12 L94,24 L108,34 L98,48 L104,60 M94,24 L80,28 M108,34 L124,40 M200,60 L206,50 L198,42 L210,36" />
+        </svg>
+      </div>
+      <div class="tiki" id="tiki">
+        <span class="tiki-label">Tiki-taka-metro</span>
+        <div class="tiki-seg"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="campo-wrap" id="campo-wrap">
+        <canvas id="campo"></canvas>
+        <div class="hint" id="hint"></div>
+        <div class="festa" id="festa"></div>
+        <div class="slot-aquila" id="slot-gioco"></div>
+      </div>
+      <div class="cronaca" id="cronaca"></div>
+    </section>
+
+    <!-- finto errore -->
+    <section id="s-errore" class="screen errore">
+      <div class="errore-box">
+        <div class="errore-icona"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h2 id="err-titolo"></h2>
+        <code id="err-codice"></code>
+        <ul id="err-righe"></ul>
+        <button id="b-errore" class="btn btn-bianco"></button>
+      </div>
+    </section>
+
+    <!-- dopo partita -->
+    <section id="s-post" class="screen scroll">
+      <div id="post"></div>
+    </section>
+
+    <!-- achievement -->
+    <section id="s-ach" class="screen scroll">
+      <div class="card card-pad">
+        <h2 class="h-sezione">Achievement</h2>
+        <ul id="ach-lista" class="ach-lista"></ul>
+        <button id="b-ach-chiudi" class="btn btn-rosso">Indietro</button>
+      </div>
+    </section>
+
+    <div id="tendina" class="tendina" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
